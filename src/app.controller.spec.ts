@@ -14,23 +14,85 @@ describe('AppController', () => {
     appController = app.get<AppController>(AppController);
   });
 
-  describe('root', () => {
-    it('should return ObtenerDatosDeducibles', async () => {
-      const { texto } = mocks.obtenerDeducibles.request;
-      const resultado = mocks.obtenerDeducibles.response;
-      const ejecucion = await appController.ObtenerDatosDeducibles(texto);
+  describe('AppController - ObtenerDatosDeducibles', () => {
+    it('should return ObtenerDatosDeducibles - Patron Simple', async () => {
+      const { texto } = mocks.obtenerDeduciblesSimple.request;
+      const resultado = mocks.obtenerDeduciblesSimple.response;
+      const ejecucion = await appController.ObtenerDatosDeducibles({
+        text: texto,
+      });
       expect(ejecucion).toEqual(resultado);
     });
-    it('should return ObtenerDatosDeducibles con Clausula', async () => {
-      const { texto } = mocks.obtenerDeduciblesClausula.request;
-      const resultado = mocks.obtenerDeduciblesClausula.response;
-      const ejecucion = await appController.ObtenerDatosDeducibles(texto);
+    it('should return ObtenerDatosDeducibles - Patron Alternativa solo clausula', async () => {
+      const { texto } = mocks.obtenerDeduciblesPatronAlterClausula.request;
+      const resultado = mocks.obtenerDeduciblesPatronAlterClausula.response;
+      const ejecucion = await appController.ObtenerDatosDeducibles({
+        text: texto,
+      });
       expect(ejecucion).toEqual(resultado);
     });
-    it('should return ObtenerDatosDeducibles con Nombre de taller', async () => {
-      const { texto } = mocks.obtenerDeduciblesTaller.request;
-      const resultado = mocks.obtenerDeduciblesTaller.response;
-      const ejecucion = await appController.ObtenerDatosDeducibles(texto);
+    it('should return ObtenerDatosDeducibles - Multiple', async () => {
+      const { texto } = mocks.obtenerDeduciblesMultiple.request;
+      const resultado = mocks.obtenerDeduciblesMultiple.response;
+      const ejecucion = await appController.ObtenerDatosDeducibles({
+        text: texto,
+      });
+      expect(ejecucion).toEqual(resultado);
+    });
+    it('should return ObtenerDatosDeducibles - Multiple Ver Alt 1', async () => {
+      const { texto } = mocks.obtenerDeduciblesMultipleV1.request;
+      const resultado = mocks.obtenerDeduciblesMultipleV1.response;
+      const ejecucion = await appController.ObtenerDatosDeducibles({
+        text: texto,
+      });
+      expect(ejecucion).toEqual(resultado);
+    });
+    it('should return ObtenerDatosDeducibles - Multiple Ver Alt 2', async () => {
+      const { texto } = mocks.obtenerDeduciblesMultipleV2.request;
+      const resultado = mocks.obtenerDeduciblesMultipleV2.response;
+      const ejecucion = await appController.ObtenerDatosDeducibles({
+        text: texto,
+      });
+      expect(ejecucion).toEqual(resultado);
+    });
+    it('should return ObtenerDatosDeducibles - Multiple Taller Especif', async () => {
+      const { texto } = mocks.obtenerDeduciblesMultTallerEspecif.request;
+      const resultado = mocks.obtenerDeduciblesMultTallerEspecif.response;
+      const ejecucion = await appController.ObtenerDatosDeducibles({
+        text: texto,
+      });
+      expect(ejecucion).toEqual(resultado);
+    });
+    it('should return ObtenerDatosDeducibles - Patron Combinado Taller', async () => {
+      const { texto } = mocks.obtenerDeduciblesCombiTaller.request;
+      const resultado = mocks.obtenerDeduciblesCombiTaller.response;
+      const ejecucion = await appController.ObtenerDatosDeducibles({
+        text: texto,
+      });
+      expect(ejecucion).toEqual(resultado);
+    });
+    it('should return ObtenerDatosDeducibles - Patron Marcas', async () => {
+      const { texto } = mocks.obtenerDeduciblesMarcas.request;
+      const resultado = mocks.obtenerDeduciblesMarcas.response;
+      const ejecucion = await appController.ObtenerDatosDeducibles({
+        text: texto,
+      });
+      expect(ejecucion).toEqual(resultado);
+    });
+    it('should return ObtenerDatosDeducibles - Patron Marcas Alternativo', async () => {
+      const { texto } = mocks.obtenerDeduciblesMarcas.request;
+      const resultado = mocks.obtenerDeduciblesMarcas.response;
+      const ejecucion = await appController.ObtenerDatosDeducibles({
+        text: texto,
+      });
+      expect(ejecucion).toEqual(resultado);
+    });
+    it('should return ObtenerDatosDeducibles - Patron Marcas Alternativo Soles', async () => {
+      const { texto } = mocks.obtenerDeduciblesMarcas.request;
+      const resultado = mocks.obtenerDeduciblesMarcas.response;
+      const ejecucion = await appController.ObtenerDatosDeducibles({
+        text: texto,
+      });
       expect(ejecucion).toEqual(resultado);
     });
   });

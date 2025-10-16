@@ -4,13 +4,10 @@ import { AppService } from './app.service';
 @Controller()
 export class AppController {
   constructor(private readonly appService: AppService) {}
-  /*@Get('deducibles')
-  async obtenerDeducibles(@Query('texto') texto: string) {
-    return this.appService.ObtenerDatosDeducibles(texto);
-  }*/
-  @Post()
-  async ObtenerDatosDeducibles(@Body() datos) {
-    const resultado = await this.appService.ObtenerDatosDeducibles(datos);
+
+  @Post('ObtenerDeducibles')
+  async ObtenerDatosDeducibles(@Body('payload') payload: { text: string }) {
+    const resultado = this.appService.ObtenerDatosDeducibles(payload.text);
     return { payload: resultado };
   }
 }
