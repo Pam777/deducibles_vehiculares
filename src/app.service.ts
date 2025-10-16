@@ -4,20 +4,17 @@ import constants from './Utils/constants';
 @Injectable()
 export class AppService {
   ObtenerDeducible(texto: string): string {
-    const exp = /(\d+(\.\d+)?)%/g;
-    const deducibles = texto.match(exp);
-    const deducible = deducibles
-      ? deducibles[0].replace('.00', '').replace('%', '')
-      : '';
+    const exp = /(\d+(\.\d+)?)%/;
+    const match = exp.exec(texto);
+    const deducible = match ? match[1].replace('.00', '') : '';
     return deducible;
   }
 
   ObtenerCopago(texto: string, moneda: string): string {
-    const exp = moneda === 'USD' ? /US\$\s*(\d+)/g : /S\/\.\s*(\d+)/g;
-    const copagos = texto.toUpperCase().match(exp);
-    let copago = copagos ? copagos[0] : '';
-    copago = copago.replace('US$', '').replace('S/.', '');
-    return copago.trim();
+    const exp = moneda === 'USD' ? /US\$\s*(\d+)/ : /S\/\.\s*(\d+)/;
+    const match = exp.exec(texto.toUpperCase());
+    const copago = match ? match[1].trim() : '';
+    return copago;
   }
 
   ObtenerMoneda(texto: string): string {
@@ -45,24 +42,19 @@ export class AppService {
   }
 
   ObtenerTaller(texto: string): string {
+    const upperTexto = texto.toUpperCase();
     const existeAfiliada = constants.noTalleres.some((noTaller) =>
-      texto.toUpperCase().includes(noTaller),
+      upperTexto.includes(noTaller),
     );
-    let taller: string;
-    if (!existeAfiliada) {
-      const exp = /talleres\s([A-Za-z\s]+)/i;
-      const talleres = texto.match(exp);
-      taller = talleres
-        ? talleres[0]
-            .replace('Talleres ', '')
-            .replace('TALLERES ', '')
-            .replace('talleres', '')
-            .trim()
-        : 'NO TALLER';
-    } else {
-      taller = 'NO TALLER';
+    if (existeAfiliada) {
+      return 'NO TALLER';
     }
-    return taller;
+    const exp = /talleres\s+([A-Za-z\s]+)/i;
+    const match = exp.exec(texto);
+    if (match && match[1]) {
+      return match[1].trim();
+    }
+    return 'NO TALLER';
   }
 
   ObtenerDatosDeducible(linea: string, datos: any[]): any[] {
